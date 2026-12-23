@@ -1,11 +1,14 @@
-// Site sections. `block` is the label used on the die-shot floorplan.
+// Site sections, in page order. `district` is the city scene shown behind
+// each section (see districts.js). Focus spans six districts, one per area
+// (see focus.js); this is the first.
 const sections = [
-  { id: "about", label: "about", block: "CORE", title: "About" },
-  { id: "experience", label: "experience", block: "CACHE", title: "Experience" },
-  { id: "projects", label: "projects", block: "ALU", title: "Projects" },
-  { id: "skills", label: "the menu", block: "REG", title: "Skills" },
-  { id: "education", label: "education", block: "MEM", title: "Education & certs" },
-  { id: "contact", label: "contact", block: "I/O", title: "Contact" },
+  { id: "about", label: "About", district: 1 },
+  { id: "focus", label: "Focus", district: 2 },
+  { id: "experience", label: "Experience", district: 8 },
+  { id: "projects", label: "Projects", district: 9 },
+  { id: "skills", label: "Skills", district: 10 },
+  { id: "education", label: "Education", district: 11 },
+  { id: "contact", label: "Contact", district: 12 },
 ];
 
 export default sections;

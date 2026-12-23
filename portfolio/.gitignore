@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# local session notes (not for the repo)
+/SESSION_HISTORY.md

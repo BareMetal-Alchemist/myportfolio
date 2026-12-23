@@ -1,46 +1,46 @@
 import profile from "../data/profile";
 import links from "../data/links";
-import PourOver from "./PourOver";
-import { PageTraces } from "./CircuitTraces";
+import { GitHubIcon, LinkedInIcon } from "./Icons";
 import "./Hero.css";
 
 export default function Hero() {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <PageTraces />
-      <div className="container hero__grid">
-        <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow">{profile.eyebrow}</p>
-          <h1 id="hero-title">
-            {profile.headline.lead} <em>{profile.headline.emphasis}</em>
-          </h1>
-          <p className="hero__subline">{profile.subline}</p>
-          <p className="hero__tech" aria-label={`Tech: ${profile.techList.join(", ")}`}>
-            <span aria-hidden="true">── </span>
-            {profile.techList.map((t, i) => (
-              <span key={t}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                {t}
-              </span>
-            ))}
-          </p>
-          <p className="hero__intro">{profile.heroIntro}</p>
-          <div className="hero__actions">
-            <a className="btn btn--primary" href="#projects">
-              See the projects
-            </a>
-            <a className="btn" href="#experience">
-              Experience
-            </a>
-            <a className="btn btn--ghost" href={`mailto:${links.email}`}>
-              Email me
-            </a>
-          </div>
-        </div>
-        <div className="hero__cup">
-          <PourOver />
+    <section id="top" className="hero" data-district="0" aria-labelledby="hero-title">
+      <div className="hero__inner">
+        <p className="hero__kicker">
+          <span className="hero__dot" aria-hidden="true" /> {profile.location}
+        </p>
+        <h1 id="hero-title" className="hero__title">
+          <span className="hero__name">{profile.name}</span>
+          <span className="hero__role">{profile.title}</span>
+        </h1>
+        <p className="hero__summary">{profile.summary}</p>
+        <ul className="chips hero__focus" aria-label="Focus areas">
+          {profile.focus.map((f) => (
+            <li key={f} className="chip">
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div className="hero__cta">
+          <a className="btn btn--primary" href="#experience">
+            View experience
+          </a>
+          <a className="btn" href="#projects">
+            See projects
+          </a>
+          <a className="btn btn--icon" href={links.linkedin} target="_blank" rel="me noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon />
+          </a>
+          <a className="btn btn--icon" href={links.github} target="_blank" rel="me noreferrer" aria-label="GitHub">
+            <GitHubIcon />
+          </a>
         </div>
       </div>
+      <a className="hero__scroll" href="#about">
+        <span>Scroll to explore the city</span>
+        <span className="hero__arrow" aria-hidden="true" />
+      </a>
     </section>
   );
 }

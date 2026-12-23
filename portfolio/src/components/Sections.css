@@ -1,0 +1,1305 @@
+/* Content inside the section panels. */
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.about__photo {
+  width: 200px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 0 24px rgba(79, 240, 255, 0.18);
+}
+
+.beats {
+  display: grid;
+  gap: 14px;
+}
+
+.beat {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+
+.beat.is-in {
+  border-left-color: var(--cyan);
+}
+
+.beat__label {
+  color: var(--pink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.beat__text {
+  margin-top: 2px;
+  color: var(--text-2);
+}
+
+.beat__text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+}
+
+@media (max-width: 640px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about__photo {
+    width: 160px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Focus: a header, then one stop per area, each over its own scene. */
+.section--stops {
+  padding-bottom: 8vh;
+}
+
+.stop {
+  padding-top: 34vh;
+}
+
+.focus-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.focus-index a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+
+.focus-index a:hover,
+.focus-index a:focus-visible {
+  border-color: rgba(79, 240, 255, 0.5);
+  background: rgba(79, 240, 255, 0.06);
+  color: var(--text);
+}
+
+.focus__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.focus__count {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stop .focus h3 {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .focus-index {
+    grid-template-columns: 1fr;
+  }
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.focus h3 {
+  margin: 6px 0 8px;
+  font-size: 1.15rem;
+}
+
+.focus__summary {
+  color: var(--text-2);
+  font-size: 0.94rem;
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: currentColor;
+}
+
+.status--current {
+  color: var(--green);
+}
+
+.status--building {
+  color: var(--cyan);
+}
+
+.status--exploring {
+  color: var(--yellow);
+}
+
+.ticks {
+  margin-top: 12px;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.ticks li + li {
+  margin-top: 6px;
+}
+
+.ticks li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--cyan);
+  transform: rotate(45deg);
+}
+
+.focus__learning {
+  margin-top: 14px;
+}
+
+.focus__learning p {
+  margin-bottom: 6px;
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.focus__learning ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.focus__learning li {
+  padding: 2px 8px;
+  border: 1px dashed rgba(255, 207, 63, 0.4);
+  border-radius: 3px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+/* The card nearest the reading line lights up as you scroll. */
+.focus.reveal {
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.focus[data-active] {
+  border-color: rgba(79, 240, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(79, 240, 255, 0.25), 0 0 28px rgba(79, 240, 255, 0.16);
+}
+
+@media (max-width: 720px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Experience: slim cards down the left so the train stays in view. Each job
+   card is a train car; the gap below it paces the walk to the next car. */
+.section--rail .section__inner {
+  width: min(340px, 100% - 32px);
+}
+
+.rail__jobs {
+  margin-top: 46vh;
+}
+
+.rail__jobs > .job + .job {
+  margin-top: 62vh;
+}
+
+.rail__earlier {
+  margin-top: 46vh;
+}
+
+/* On phones the train rides in the top half; the card waits below it. */
+@media (max-width: 720px) {
+  .rail__jobs > .job {
+    margin-top: 34vh;
+  }
+
+  .rail__jobs > .job + .job {
+    margin-top: 70vh;
+  }
+}
+
+.job__card {
+  padding: 22px 24px;
+  border-left: 2px solid var(--line-strong);
+  transition: border-color 300ms ease;
+}
+
+.job[data-active] .job__card {
+  border-left-color: var(--cyan);
+}
+
+.job__car {
+  margin-bottom: 6px;
+  color: var(--pink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.job__headline {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+
+/* Native disclosure for the long version. */
+.more {
+  margin-top: 12px;
+}
+
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.more[open] summary::before {
+  content: "−";
+}
+
+.more summary:hover {
+  color: var(--text);
+}
+
+.more[open] > :not(summary) {
+  animation: unfold 320ms ease both;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.job h3 {
+  font-size: 1.2rem;
+}
+
+.job__dates {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.job__org {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.job__org span {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.job__meta {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+
+.job__bullets {
+  margin-top: 10px;
+}
+
+.job__bullets li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.job__bullets li + li {
+  margin-top: 7px;
+}
+
+.job__bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 6px;
+  height: 2px;
+  background: var(--pink);
+}
+
+.job__roles {
+  margin-top: 12px;
+}
+
+.job__roles > li + li {
+  margin-top: 12px;
+}
+
+.job__subrole {
+  font-weight: 600;
+}
+
+.job__subrole span {
+  margin-left: 6px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.job__roles .job__bullets {
+  margin-top: 4px;
+}
+
+.earlier {
+  margin-top: 26px;
+}
+
+.earlier h3,
+.sub-head {
+  margin-bottom: 12px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.earlier li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.92rem;
+}
+
+.earlier li + li {
+  margin-top: 6px;
+}
+
+.earlier__role {
+  color: var(--text-2);
+}
+
+.earlier__dates {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* Projects */
+/* One project per kiosk: a single column, spaced so the camera can move
+   kiosk to kiosk between them. */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16vh;
+}
+
+.project-grid > .stop {
+  padding-top: 0;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project--featured {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 92, 174, 0.35);
+  background: linear-gradient(135deg, rgba(255, 92, 174, 0.08), rgba(79, 240, 255, 0.04)), var(--panel);
+}
+
+/* cards that sit over the live scene on phones and tablets need a solid,
+   frosted back so text never reads against neon */
+.stage .card,
+.stage .panel {
+  background-color: var(--panel);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+}
+
+.project__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project h3 {
+  font-size: 1.2rem;
+}
+
+.project__tagline {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.project__highlight {
+  color: var(--yellow);
+  font-size: 0.88rem;
+}
+
+.project__desc {
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.project .chips {
+  margin-top: 4px;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Skills */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 28px;
+}
+
+.skill-group h3 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  color: var(--cyan);
+}
+
+@media (max-width: 720px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Education */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.edu-grid .sub-head:not(:first-child) {
+  margin-top: 26px;
+}
+
+.list li + li {
+  margin-top: 14px;
+}
+
+.list__title {
+  font-weight: 600;
+}
+
+.list__meta {
+  color: var(--text-3);
+  font-size: 0.88rem;
+}
+
+.list__note {
+  margin-top: 3px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact */
+.contact__text {
+  max-width: 60ch;
+  color: var(--text-2);
+  font-size: 1.05rem;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 16px;
+}
+
+.contact__where {
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+/* Contact: the phone in the netrunner's hands. Sticky in the middle of the
+   viewport while the city walks down a street behind it, first person. */
+.contact {
+  --pw: min(350px, 100vw - 72px);
+  --hw: calc(var(--pw) * 0.4);
+  /* the phone's height: short enough that sticky can hold it in place right
+     to the end of the page, footer included */
+  --ph: min(660px, 100vh - 190px);
+  position: relative;
+  min-height: 200vh;
+  padding: 30vh 0 0;
+  overflow: clip;
+}
+
+.hold {
+  position: sticky;
+  top: calc((100vh - var(--ph)) / 2 + 24px);
+  width: var(--pw);
+  height: var(--ph);
+  margin: 0 auto;
+  animation: stride 0.83s ease-in-out infinite;
+}
+
+/* the phone rides the walk: a dip on each step, a little side to side */
+@keyframes stride {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1.2deg);
+  }
+  25% {
+    transform: translate(2px, 5px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate(0, 0) rotate(-1.2deg);
+  }
+  75% {
+    transform: translate(-2px, 5px) rotate(-1.8deg);
+  }
+}
+
+.phone {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 9px;
+  border-radius: 40px;
+  background: linear-gradient(160deg, #24263a, #0b0b14 40%, #161828);
+  box-shadow:
+    0 0 0 2px #3a3d5c,
+    0 0 0 3px #0a0a12,
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(79, 240, 255, 0.22);
+}
+
+/* side buttons */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #3a3d5c;
+}
+
+.phone::before {
+  top: 110px;
+  left: -4px;
+  height: 56px;
+}
+
+.phone::after {
+  top: 140px;
+  right: -4px;
+  height: 80px;
+}
+
+.phone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(79, 240, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #06121f, #070a18 70%, #0d0a1e);
+}
+
+.phone__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(79, 240, 255, 0.03) 2px 3px);
+}
+
+.phone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px 4px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.phone__island {
+  width: 86px;
+  height: 22px;
+  border-radius: 12px;
+  background: #000;
+}
+
+.phone__icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.phone__bars {
+  width: 14px;
+  height: 9px;
+  background: linear-gradient(90deg, var(--text-2) 0 3px, transparent 3px 4px, var(--text-2) 4px 7px, transparent 7px 8px, var(--text-2) 8px 11px, transparent 11px 12px, rgba(255, 255, 255, 0.25) 12px);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 14px 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(79, 240, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(79, 240, 255, 0.06);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.phone__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone__live {
+  margin-left: auto;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.phone__live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: blink 1.4s steps(2, start) infinite;
+}
+
+.phone__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 20px 6px;
+}
+
+.phone__boot {
+  margin-bottom: 10px;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.phone__body .section-head__num {
+  margin-bottom: 2px;
+}
+
+.phone h2 {
+  margin-bottom: 12px;
+  font-size: 1.7rem;
+  text-shadow: 0 0 18px rgba(79, 240, 255, 0.45);
+}
+
+.phone__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.phone__avatar {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.phone__name {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.phone__role,
+.phone__where {
+  color: var(--text-3);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.phone .contact__text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.phone .contact__actions {
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.phone .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+/* a row of app icons and the home bar: room for the thumbs */
+.phone__dock {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 16px 0;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.phone__dock i {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), #2a5aa8);
+  opacity: 0.75;
+}
+
+.phone__dock i:nth-child(2) {
+  background: linear-gradient(135deg, var(--pink), #7a2a8a);
+}
+
+.phone__dock i:nth-child(3) {
+  background: linear-gradient(135deg, var(--green), #1a6a5a);
+}
+
+.phone__dock i:nth-child(4) {
+  background: linear-gradient(135deg, #ffb000, #a8442a);
+}
+
+.phone__home {
+  flex: none;
+  width: 110px;
+  height: 4px;
+  margin: 12px auto 9px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* the hands: palms behind the phone, thumbs over the dock */
+.hand {
+  position: absolute;
+  top: calc(100% - var(--hw) * 0.66);
+  z-index: 1;
+  width: var(--hw);
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* forearms angle in from the bottom corners */
+.hand--left {
+  left: calc(var(--hw) * -0.727);
+  transform: rotate(16deg);
+  transform-origin: 73% 12%;
+}
+
+.hand--right {
+  right: calc(var(--hw) * -0.727);
+  transform: rotate(-16deg);
+  transform-origin: 27% 12%;
+}
+
+/* short screens (laptops): a slimmer phone so the buttons stay in view */
+@media (max-height: 800px) {
+  .contact {
+    --ph: min(660px, 100vh - 120px);
+  }
+
+  .phone__boot,
+  .phone__body .section-head__num {
+    display: none;
+  }
+
+  .phone__body {
+    padding-top: 10px;
+  }
+
+  .phone h2 {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+  }
+
+  .phone__card {
+    margin-bottom: 8px;
+    padding: 7px;
+  }
+
+  .phone__avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .phone .contact__text {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+
+  .phone .contact__actions {
+    margin-top: 10px;
+  }
+
+  .phone__dock i {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* very short screens (phones held sideways): the phone turns sideways too,
+   a wide screen with the card on the left and the message on the right */
+@media (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .contact {
+    --pw: min(680px, 100vw - 40px);
+    --ph: calc(100vh - var(--nav-h) - 28px);
+  }
+
+  .hold {
+    top: calc(var(--nav-h) + 14px);
+  }
+
+  .phone {
+    padding: 7px;
+    border-radius: 28px;
+  }
+
+  .phone__screen {
+    border-radius: 22px;
+  }
+
+  .hand,
+  .phone__dock,
+  .phone__status,
+  .phone__app {
+    display: none;
+  }
+
+  .phone__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 18px;
+    align-content: center;
+    padding: 6px 18px;
+  }
+
+  .phone h2 {
+    grid-column: 1;
+  }
+
+  .phone__card {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .phone .contact__text {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .phone .contact__actions .btn {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+
+  .phone .contact__actions {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold,
+  .phone__live::before {
+    animation: none;
+  }
+}
+
+/* Skills loadout */
+.loadout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
+  min-height: 250px;
+}
+
+.loadout__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.loadout__tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 0.93rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.loadout__tab:hover {
+  background: rgba(79, 240, 255, 0.06);
+  color: var(--text);
+}
+
+.loadout__tab[aria-selected="true"] {
+  border-color: rgba(79, 240, 255, 0.45);
+  background: rgba(79, 240, 255, 0.1);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.loadout__count {
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.loadout__tab[aria-selected="true"] .loadout__count {
+  background: var(--cyan);
+  color: #04121c;
+}
+
+.loadout__panel {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(4, 12, 26, 0.5);
+}
+
+.loadout__title {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+/* chips deal in one after another */
+.deal .chip {
+  animation: deal 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+}
+
+@media (max-width: 720px) {
+  .loadout {
+    grid-template-columns: 1fr;
+  }
+
+  /* every category visible at once: tabs wrap into rows of pills */
+  .loadout__tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .loadout__tab {
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-color: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal .chip,
+  .more[open] > :not(summary) {
+    animation: none;
+  }
+}
+
+/* ---------- stages: the scene carries the text on wide screens ---------- */
+
+.marker {
+  display: none;
+}
+
+.stop .project__links {
+  margin-top: 12px;
+}
+
+/* scene text needs room to be legible: below ~1100px the page cards take over */
+@media (min-width: 1101px) and (min-aspect-ratio: 17/20) {
+  .stage {
+    min-height: var(--stage, 180vh);
+    padding: 0;
+  }
+
+  .stage--stops {
+    min-height: 0;
+    padding: 30vh 0 20vh;
+  }
+
+  /* visible to screen readers only, until something inside gets focus */
+  .stage__card {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stage__card:focus-within {
+    position: fixed;
+    z-index: 6;
+    left: var(--gutter, 24px);
+    bottom: 24px;
+    width: min(460px, 100% - 48px);
+    height: auto;
+    max-height: 70vh;
+    overflow: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  /* stops: each one is a stretch of scrolling for its car, kiosk or slide */
+  .marker {
+    display: block;
+    height: 110vh;
+  }
+
+  .stage .stop,
+  .project-grid {
+    gap: 0;
+  }
+
+  .project-grid > .stop {
+    min-height: 130vh;
+  }
+
+  .stop:not([data-active]) .project__links {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* a project's links stay on the page, as buttons, while it's on display */
+  .stop .project__links {
+    position: sticky;
+    top: 80vh;
+    margin: 30vh 0 0;
+    transition: opacity 250ms ease;
+  }
+
+  .section--stops .stop {
+    min-height: 180vh;
+    padding-top: 0;
+  }
+
+  .rail__jobs {
+    margin-top: 0;
+  }
+
+  .rail__jobs > .job,
+  .rail__jobs > .job + .job {
+    min-height: 120vh;
+    margin-top: 0;
+  }
+
+  .rail__earlier {
+    margin-top: 0;
+  }
+}
+
+/* Phones and tablets: the city stays on screen. Each section opens on its
+   scene, and stops (train cars, kiosks, focus areas) leave a window of open
+   city between cards, so the camera's move to the next item is seen. Cards
+   are frosted sheets over the scene rather than a wall of panels. */
+@media (max-width: 1100px), (max-aspect-ratio: 17/20) {
+  main > .section:not(.hero) {
+    padding-top: 46svh;
+  }
+
+  .project-grid > .stop + .stop,
+  .section--stops .stop {
+    margin-top: 48svh;
+  }
+
+  .stage__card.panel,
+  .stage__card.card,
+  .stage .card,
+  .stage .panel {
+    background-color: rgba(10, 12, 34, 0.8);
+  }
+}
+
+/* crossing between the wide and compact layouts: a soft crossfade, not a jump */
+.is-reflowing main {
+  animation: reflow 550ms ease-out;
+}
+
+@keyframes reflow {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-reflowing main {
+    animation: none;
+  }
+}

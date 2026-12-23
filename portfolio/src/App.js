@@ -1,39 +1,41 @@
-import { Suspense, lazy } from "react";
-import useTheme from "./hooks/useTheme";
+import Background from "./components/Background";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import DieMap from "./components/DieMap";
 import About from "./components/About";
+import Focus from "./components/Focus";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
-import MenuBoard from "./components/MenuBoard";
+import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-
-// Below the fold and optional: load the terminal on demand.
-const CounterTerminal = lazy(() => import("./components/CounterTerminal"));
+import Hud from "./components/Hud";
+import AntiCheat from "./components/AntiCheat";
+import useLayoutAnchor from "./hooks/useLayoutAnchor";
+import "./components/Sections.css";
 
 export default function App() {
-  const { theme, toggle, setTheme } = useTheme();
-
+  useLayoutAnchor();
   return (
     <>
-      <Nav theme={theme} onToggleTheme={toggle} />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Background />
+      <Nav />
       <main id="main">
         <Hero />
-        <DieMap />
         <About />
+        <Focus />
         <Experience />
         <Projects />
-        <MenuBoard />
+        <Skills />
         <Education />
-        <Suspense fallback={<div className="section section--band" aria-hidden="true" />}>
-          <CounterTerminal onTheme={setTheme} />
-        </Suspense>
         <Contact />
       </main>
       <Footer />
+      <Hud />
+      <AntiCheat />
     </>
   );
 }

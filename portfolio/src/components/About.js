@@ -1,44 +1,45 @@
 import profile from "../data/profile";
-import { TraceCorner } from "./CircuitTraces";
-import "./About.css";
+import { Head, Reveal, Stage } from "./Section";
+import Rich from "./Rich";
 
+/** About: on wide screens it's the front page of a newspaper on the rooftops. */
 export default function About() {
+  const { portrait } = profile;
   return (
-    <section id="about" className="section section--band about" aria-labelledby="about-title">
-      <div className="container about__grid">
-        <div className="about__copy">
-          <p className="eyebrow">about</p>
-          <h2 id="about-title">
-            {profile.name} <span className="about__pronouns">{profile.pronouns}</span>
-          </h2>
-          {profile.intro.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-          <dl className="about__facts">
-            {profile.facts.map((f) => (
-              <div key={f.label} className="about__fact">
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <figure className="about__portrait">
+    <Stage id="about" district={1} len="230vh">
+      <Reveal className="panel stage__card">
+        <Head id="about" n={1} title="About" />
+        <div className="about">
           <img
-            src={`${process.env.PUBLIC_URL}/noah-scott-portrait-760.jpg`}
-            srcSet={`${process.env.PUBLIC_URL}/noah-scott-portrait-480.jpg 480w, ${process.env.PUBLIC_URL}/noah-scott-portrait-760.jpg 760w, ${process.env.PUBLIC_URL}${profile.portrait.src} 900w`}
-            sizes="(max-width: 900px) 320px, 380px"
-            alt={profile.portrait.alt}
-            width="900"
-            height="1350"
+            className="about__photo"
+            src={portrait.src}
+            srcSet={portrait.srcSet}
+            sizes="(max-width: 640px) 160px, 200px"
+            alt={portrait.alt}
+            width="200"
+            height="250"
             loading="lazy"
-            decoding="async"
           />
-          <TraceCorner className="about__trace" />
-          <figcaption className="mono">NS-PORTRAIT · CSUF</figcaption>
-        </figure>
-      </div>
-    </section>
+          <ol className="beats">
+            {profile.intro.map((b, i) => (
+              <Reveal as="li" key={b.label} className="beat" style={{ "--i": i }}>
+                <p className="beat__label">{b.label}</p>
+                <p className="beat__text">
+                  <Rich text={b.text} />
+                </p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+        <dl className="facts stagger">
+          {profile.facts.map((f, i) => (
+            <div key={f.label} style={{ "--i": i }}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </Stage>
   );
 }
